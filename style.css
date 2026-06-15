@@ -1,0 +1,104 @@
+:root {
+    --aqua-deep: #020c1b;
+    --aqua-medium: #0a192f;
+    --aqua-light: #112240;
+    --cyan-main: #00ffff;
+    --blue-main: #3b82f6;
+}
+
+body {
+    background-color: var(--aqua-deep);
+    overflow-x: hidden;
+}
+
+.bg-aqua-deep {
+    background-color: var(--aqua-deep);
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(0, 255, 255, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Water Background Animation */
+.water-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: linear-gradient(180deg, #020c1b 0%, #0a192f 100%);
+    overflow: hidden;
+}
+
+.water-bg::before, .water-bg::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.05) 0%, transparent 70%);
+    animation: drift 20s infinite linear;
+    pointer-events: none;
+}
+
+.water-bg::after {
+    animation: drift 30s infinite linear reverse;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+}
+
+@keyframes drift {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Timeline Node */
+.timeline-node {
+    position: relative;
+}
+
+.timeline-node::before {
+    content: "";
+    position: absolute;
+    left: -41px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--cyan-main);
+    border: 4px solid var(--aqua-deep);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan-main);
+    z-index: 2;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--aqua-deep);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.4);
+}

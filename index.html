@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Entrega de Beneficios - T2 CCVR </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-aqua-deep text-slate-100 font-sans">
+    <div class="water-bg"></div>
+
+    <nav class="relative z-10 flex justify-between items-center p-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-2xl font-bold tracking-tighter text-cyan-300">
+            <i data-lucide="droplets" class="w-8 h-8"></i>
+            <span>T2 CC Vanguardia de la Revolución <span class="font-light text-white">Gestión</span></span>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-medium opacity-80">
+            <a href="#dashboard" class="hover:text-cyan-300 transition-colors">Dashboard</a>
+            <a href="#timeline" class="hover:text-cyan-300 transition-colors">Historial</a>
+            <a href="#distribution" class="hover:text-cyan-300 transition-colors">Distribución</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 py-12 space-y-24">
+        
+        <!-- Hero Section -->
+        <section class="text-center space-y-6 py-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                Control de Entrega de <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-500">Tanques de Agua</span>
+            </h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto opacity-80">
+                Monitoreo en tiempo real de la distribución de beneficios para las comunidades. 
+                Transparencia y fluidez en cada etapa del proceso.
+            </p>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 flex flex-col items-center justify-center text-center space-y-2">
+                    <div class="p-3 bg-cyan-500/20 rounded-full text-cyan-400 mb-4">
+                        <i data-lucide="package" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-sm uppercase tracking-widest opacity-60">Total Planificado</span>
+                    <div class="text-4xl font-bold" id="stat-total">151</div>
+                    <span class="text-xs opacity-50">131 Pequeños / 20 Grandes</span>
+                </div>
+                <div class="glass-card p-8 flex flex-col items-center justify-center text-center space-y-2">
+                    <div class="p-3 bg-blue-500/20 rounded-full text-blue-400 mb-4">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-sm uppercase tracking-widest opacity-60">Entregados</span>
+                    <div class="text-4xl font-bold" id="stat-delivered">45</div>
+                    <span class="text-xs opacity-50" id="delivery-percentage">29.8% del total</span>
+                </div>
+                <div class="glass-card p-8 flex flex-col items-center justify-center text-center space-y-2">
+                    <div class="p-3 bg-indigo-500/20 rounded-full text-indigo-400 mb-4">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-sm uppercase tracking-widest opacity-60">Estado Actual</span>
+                    <div class="text-4xl font-bold text-cyan-300">En Curso</div>
+                    <span class="text-xs opacity-50">Distribución Parcial</span>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 h-96">
+                <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-cyan-400"></i>
+                    Progreso de Entrega por Comunidad
+                </h3>
+                <div class="h-full w-full">
+                    <canvas id="deliveryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="space-y-12">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-bold">Línea de Tiempo de Eventos</h2>
+                <p class="opacity-60">Tiempos transcurridos desde cada hito</p>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto border-l-2 border-cyan-500/30 pl-8 space-y-12" id="timeline-container">
+                <!-- Timeline items injected by JS -->
+            </div>
+        </section>
+
+        <!-- Distribution Detail Section -->
+        <section id="distribution" class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-bold">Plan de Distribución Detallado</h2>
+                <p class="opacity-60">Desglose de tanques asignados por comunidad</p>
+            </div>
+
+            <div class="glass-card overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/10">
+                            <th class="p-4 font-semibold opacity-70">Comunidad</th>
+                            <th class="p-4 font-semibold opacity-70">Tanques Pequeños</th>
+                            <th class="p-4 font-semibold opacity-70">Tanques Grandes</th>
+                            <th class="p-4 font-semibold opacity-70">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="distribution-table-body">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 py-12 text-center opacity-40 text-sm">
+        <p>&copy; 2026 T2 Circuito Comunal Vanguardia de la Revolución - Sistema de Gestión de Beneficios Comunitarios - Producciones Zapata</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
