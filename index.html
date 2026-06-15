@@ -63,19 +63,33 @@
                     </div>
                     <span class="text-sm uppercase tracking-widest opacity-60">Estado Actual</span>
                     <div class="text-4xl font-bold text-cyan-300">En Curso</div>
+                    <div id="badge-large-tanks" class="hidden mt-2 px-3 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full border border-green-500/30">
+                        ✓ 100% Tanques Grandes Entregados
+                    </div>
                     <span class="text-xs opacity-50">Distribución Parcial</span>
                 </div>
             </div>
 
-            <div class="glass-card p-8 h-96">
-                <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
-                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-cyan-400"></i>
-                    Progreso de Entrega por Comunidad
-                </h3>
-                <div class="h-full w-full">
-                    <canvas id="deliveryChart"></canvas>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-card p-8 h-96">
+                        <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-cyan-400"></i>
+                            Progreso de Tanques Pequeños
+                        </h3>
+                        <div class="h-full w-full">
+                            <canvas id="deliveryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 h-96">
+                        <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                            <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i>
+                            Progreso Total de Entrega
+                        </h3>
+                        <div class="h-full w-full">
+                            <canvas id="totalDeliveryChart"></canvas>
+                        </div>
+                    </div>
                 </div>
-            </div>
         </section>
 
         <!-- Timeline Section -->
@@ -97,26 +111,28 @@
                 <p class="opacity-60">Desglose de tanques asignados por comunidad</p>
             </div>
 
-            <div class="glass-card overflow-hidden">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-white/5 border-b border-white/10">
-                            <th class="p-4 font-semibold opacity-70">Comunidad</th>
-                            <th class="p-4 font-semibold opacity-70">Tanques Pequeños</th>
-                            <th class="p-4 font-semibold opacity-70">Tanques Grandes</th>
-                            <th class="p-4 font-semibold opacity-70">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="distribution-table-body">
-                        <!-- Rows injected by JS -->
-                    </tbody>
-                </table>
-            </div>
+<div class="glass-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-white/5 border-b border-white/10">
+                                    <th class="p-4 font-semibold opacity-70">Comunidad</th>
+                                    <th class="p-4 font-semibold opacity-70">Tanques Pequeños</th>
+                                    <th class="p-4 font-semibold opacity-70">Tanques Grandes</th>
+                                    <th class="p-4 font-semibold opacity-70">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="distribution-table-body">
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
         </section>
     </main>
 
     <footer class="relative z-10 py-12 text-center opacity-40 text-sm">
-        <p>&copy; 2026 T2 Circuito Comunal Vanguardia de la Revolución - Sistema de Gestión de Beneficios Comunitarios - Producciones Zapata</p>
+        <p>&copy; 2026 T2 Circuito Comunal Vanguardia de la Revolución - Sistema de Gestión de Beneficios Comunitarios - Soluciones Zapata</p>
     </footer>
 
     <script src="app.js"></script>
